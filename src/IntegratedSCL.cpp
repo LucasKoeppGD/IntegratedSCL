@@ -1,14 +1,15 @@
+
 #include "IntegratedSCL.hpp"
 
 using namespace geode::prelude;
 
 std::vector<IDListDemon> IntegratedSCL::scl;
+std::vector<IDListDemon> IntegratedSCL::legacy;
 bool IntegratedSCL::sclLoaded = false;
 
 namespace {
     struct SCLLoadState {
         std::vector<std::string> slugs;
-        std::vector<IDListDemon> levels;
         size_t index = 0;
 
         Function<void()> success;
@@ -20,9 +21,7 @@ namespace {
         std::shared_ptr<SCLLoadState> state
     ) {
         if (state->index >= state->slugs.size()) {
-            IntegratedSCL::scl = std::move(state->levels);
             IntegratedSCL::sclLoaded = true;
-
             state->success();
             return;
         }
@@ -67,7 +66,12 @@ namespace {
                     );
 
                     demon.slug = slug;
-                    state->levels.push_back(std::move(demon));
+
+                    if (position < 200) {
+                        IntegratedSCL::legacy.push_back(std::move(demon));
+                    } else {
+                        IntegratedSCL::scl.push_back(std::move(demon));
+                    }
                 }
 
                 state->index++;
@@ -86,6 +90,10 @@ void IntegratedSCL::loadSCL(
 
     state->success = std::move(success);
     state->failure = std::move(failure);
+
+    scl.clear();
+    legacy.clear();
+    sclLoaded = false;
 
     listener.spawn(
         web::WebRequest().get(
