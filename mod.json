@@ -6,11 +6,11 @@
         "mac": "2.2091",
         "ios": "2.2091"
     },
-    "version": "v1.7.14",
-    "id": "hiimjustin000.integrated_demonlist",
-    "name": "Integrated Demonlist",
-    "developer": "hiimjasmine00",
-    "description": "Simple AREDL and Pemonlist integration.",
+    "version": "v0.1.0",
+    "id": "lucaskoeppgd.integrated_scl",
+    "name": "Integrated SCL",
+    "developer": "LucasKoeppGD",
+    "description": "Simple SCL integration.",
     "resources": {
         "files": [
             "resources/*.frag",
@@ -20,28 +20,13 @@
             "resources/*.png"
         ]
     },
-    "settings": {
-        "enable-rank": {
-            "name": "Enable Demon Ranking Text",
-            "description": "Whether or not to display the demon ranking text.",
-            "type": "bool",
-            "default": true
-        },
-        "white-rank": {
-            "name": "White Demon Ranking Text",
-            "description": "Whether or not to display the demon ranking text in white.",
-            "type": "bool",
-            "enable-if": "enable-rank",
-            "default": false
-        }
-    },
+    
     "dependencies": {
         "geode.node-ids": ">=v1.9.0"
     },
     "links": {
         "community": "https://discord.gg/QVKmbvBXA7",
-        "source": "https://github.com/hiimjasmine00/IntegratedDemonlist",
-        "homepage": "https://www.hiimjasmine00.com"
+        "source": "https://github.com/LucasKoeppGD/IntegratedSCL"
     },
     "tags": [
         "content",
