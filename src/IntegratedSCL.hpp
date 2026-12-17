@@ -21,3 +21,4 @@ namespace IntegratedSCL {
         geode::Function<void()>,
         geode::CopyableFunction<void(int)>
     );
+}
