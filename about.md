@@ -16,4 +16,4 @@ This mod was forked and modified by me. The original mod is below:
 <mod:hiimjustin000.integrated_demonlist>
 
 ## License
-This mod is licensed under the [MIT License](https://github.com/hiimjasmine00/IntegratedSCL/blob/master/LICENSE).
+This mod is licensed under the [MIT License](https://github.com/LucasKoeppGD/IntegratedSCL/blob/master/LICENSE).
