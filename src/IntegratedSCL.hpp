@@ -14,6 +14,8 @@ struct IDListDemon {
 namespace IntegratedSCL {
     extern std::vector<IDListDemon> scl;
     extern bool sclLoaded;
+    extern std::vector<IDListDemon> scl;
+    extern std::vector<IDListDemon> legacy;
 
     void loadSCL(
         geode::async::TaskHolder<geode::utils::web::WebResponse>&,
